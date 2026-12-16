@@ -1,0 +1,37 @@
+{
+  "name": "product_intelligence",
+  "mission": "Research the latest developments in solid-state batteries for electric vehicles and identify the main product innovations, specifications and commercial availability.",
+  "entity_type": "battery product",
+  "scope": {
+    "languages": ["en"],
+    "regions": ["Global"],
+    "search_region": null,
+    "allowed_domains": [],
+    "blocked_domains": ["linkedin.com", "facebook.com", "instagram.com", "x.com", "twitter.com"]
+  },
+  "discovery": {
+    "search_queries": [
+      "solid-state battery electric vehicle announcement energy density",
+      "semi-solid-state battery production start EV manufacturer",
+      "solid-state battery commercial availability roadmap automaker",
+      "solid-state battery specifications Wh/kg prototype cell"
+    ],
+    "seed_urls": [],
+    "results_per_query": 5
+  },
+  "relevance": {
+    "criteria": "Include specific named battery products or cells (solid-state or semi-solid-state) for electric vehicles. Exclude generic explainers with no named product."
+  },
+  "result_schema": [
+    {"name": "product_name", "type": "string", "description": "Product, cell or battery name", "required": true},
+    {"name": "manufacturer", "type": "string", "description": "Company that makes it", "required": true},
+    {"name": "technology", "type": "string", "description": "e.g. solid-state, semi-solid-state, electrolyte type", "required": false},
+    {"name": "energy_density_wh_per_kg", "type": "number", "description": "Gravimetric energy density in Wh/kg", "required": false},
+    {"name": "status", "type": "string", "description": "Development status: research, prototype, pilot, production", "required": false},
+    {"name": "launch_date", "type": "string", "description": "Announced or actual launch / production date", "required": false},
+    {"name": "price_info", "type": "string", "description": "Price information if publicly stated", "required": false},
+    {"name": "commercial_availability", "type": "string", "description": "Where/when customers can buy it", "required": false}
+  ],
+  "matching": {"name_field": "product_name", "url_field": null, "fuzzy_threshold": 88},
+  "limits": {"max_pages": 15, "max_llm_calls": 40, "max_chars_per_page": 12000, "request_delay_seconds": 1.0}
+}

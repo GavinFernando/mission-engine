@@ -1,0 +1,37 @@
+{
+  "name": "competitor_intelligence",
+  "mission": "Identify the main competitors of a mid-sized German IT consultancy that implements business software (ERP/SAP-style projects) for industrial and mid-market customers, and collect comparable facts about each so they can be tracked over time.",
+  "entity_type": "company",
+  "scope": {
+    "languages": ["de", "en"],
+    "regions": ["Germany", "Austria", "Switzerland"],
+    "search_region": "de-de",
+    "allowed_domains": [],
+    "blocked_domains": ["linkedin.com", "facebook.com", "instagram.com", "x.com", "twitter.com"]
+  },
+  "discovery": {
+    "search_queries": [
+      "SAP Beratung Mittelstand Deutschland Unternehmen Mitarbeiter Umsatz",
+      "größte SAP Beratungshäuser Deutschland Umsatz Mitarbeiter",
+      "IT Beratung ERP Einführung Mittelstand Deutschland Unternehmensprofil",
+      "SAP consulting partner Germany company profile revenue employees"
+    ],
+    "seed_urls": [],
+    "results_per_query": 5
+  },
+  "relevance": {
+    "criteria": "Include companies that sell ERP/SAP consulting or implementation services in Germany/DACH. Exclude job boards, rankings without company details, and software vendors that are not service competitors. A page is relevant only if it gives facts about a specific company."
+  },
+  "result_schema": [
+    {"name": "name", "type": "string", "description": "Official company name", "required": true},
+    {"name": "website", "type": "url", "description": "Company's own website (homepage URL)", "required": false},
+    {"name": "headquarters", "type": "string", "description": "City and country of headquarters", "required": false},
+    {"name": "annual_revenue_eur_million", "type": "number", "description": "Annual turnover in million EUR (convert if stated in other units); the page must state the year", "required": false},
+    {"name": "employee_count", "type": "integer", "description": "Total number of employees", "required": false},
+    {"name": "offerings", "type": "list", "description": "Main products and services", "required": false},
+    {"name": "locations", "type": "list", "description": "Office locations", "required": false},
+    {"name": "recent_developments", "type": "string", "description": "Most recent notable business development (acquisition, launch, results) with date", "required": false}
+  ],
+  "matching": {"name_field": "name", "url_field": "website", "fuzzy_threshold": 88},
+  "limits": {"max_pages": 15, "max_llm_calls": 40, "max_chars_per_page": 12000, "request_delay_seconds": 1.0}
+}
