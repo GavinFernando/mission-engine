@@ -7,7 +7,7 @@ intelligence (second domain) are two JSON files that run through the same code.
 Configure -> Discover -> Extract & match -> Assess -> Decide (human) -> Store / trends
 ```
 
-## Setup (Windows PowerShell / macOS / Linux)
+## Setup: (Windows PowerShell / macOS / Linux)
 
 ```bash
 python -m venv .venv
